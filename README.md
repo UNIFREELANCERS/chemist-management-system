@@ -80,13 +80,13 @@ npx vercel env run --environment production -- node scripts/check-neon.js
 
 The migration creates tables and indexes only; it does not copy local SQLite records. Do not upload the local database, which may contain patient information. Production Neon does not include demo accounts or demo records.
 
-The public role-based demo uses a separate Neon branch named `edham-public-demo`, with fictional sample data generated from `seed.js`. Configure `DEMO_MODE=true` only for the Vercel Preview environment on the `edham-public-demo` Git branch, then seed that branch:
+The public role-based demo uses a separate Neon branch named `edham-public-demo`, with fictional sample data generated from `seed.js`. The app uses `EDHAM_DATABASE_URL` in preference to `DATABASE_URL` when present. To make the live Production URL a demo, set `EDHAM_DATABASE_URL` to this isolated branch's connection string and `DEMO_MODE=true` in Vercel Production, then seed the branch:
 
 ```powershell
-npx vercel env run --environment preview --git-branch edham-public-demo -- node scripts/seed-neon-demo.js
+npx vercel env run --environment production -- node scripts/seed-neon-demo.js
 ```
 
-The script refuses to run unless that branch-specific `DEMO_MODE` flag is present and the target database has no users or products. It generates a temporary database from the fictional seed; it never copies `data/edham.db`. Do not enable the demo flag for Production or use these demo accounts with real business or patient data.
+The script refuses to run unless `DEMO_MODE=true` and the target database has no users or products. It generates a temporary database from the fictional seed; it never copies `data/edham.db`. The production URL will then serve only the isolated demo branch. Do not enter real business or patient data on that demo deployment.
 
 Before deploying, configure a strong `SESSION_SECRET` in the Vercel project's Production environment. Then create the first administrator without putting credentials in source control:
 

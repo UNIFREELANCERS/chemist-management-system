@@ -19,12 +19,12 @@ function quoteIdentifier(identifier) {
 }
 
 async function main() {
-  const connectionString = process.env.DATABASE_URL;
+  const connectionString = process.env.EDHAM_DATABASE_URL || process.env.DATABASE_URL;
   if (process.env.DEMO_MODE !== "true") {
     throw new Error("Refusing to seed unless DEMO_MODE=true is configured for the isolated demo branch");
   }
   if (!connectionString || !new URL(connectionString).hostname.endsWith(".neon.tech")) {
-    throw new Error("A Neon DATABASE_URL is required");
+    throw new Error("A Neon EDHAM_DATABASE_URL or DATABASE_URL is required");
   }
 
   const temporaryDirectory = fs.mkdtempSync(path.join(os.tmpdir(), "edham-neon-demo-"));
