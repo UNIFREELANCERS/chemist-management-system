@@ -1,0 +1,27 @@
+{
+  "name": "edham-chemist-laboratory",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Edham Chemist and Laboratory management system",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "seed": "node seed.js",
+    "seed:reset": "node seed.js --reset",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.2",
+    "better-sqlite3": "^12.4.1",
+    "express": "^5.1.0",
+    "express-session": "^1.18.2",
+    "helmet": "^8.1.0",
+    "multer": "^2.0.2",
+    "exceljs": "^4.4.0",
+    "pdfkit": "^0.17.2"
+  },
+  "overrides": {
+    "uuid": "^11.1.1"
+  }
+}

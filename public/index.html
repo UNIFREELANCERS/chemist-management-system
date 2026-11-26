@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Edham Chemist & Laboratory</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<main id="landingPage">
+ <header class="landing-nav"><a class="landing-brand" href="#home"><span class="brand-mark small"><span>✚</span></span><span><b>Edham</b><small>CHEMIST & LABORATORY</small></span></a><nav><a href="#services">Services</a><a href="#about">About</a><a href="#contact">Contact</a></nav><button id="openLogin" class="primary">Staff sign in</button></header>
+ <section id="home" class="hero">
+  <img class="hero-art" src="/assets/videos/edham-healthcare-poster.svg" alt="" aria-hidden="true">
+  <div class="hero-shade"></div>
+  <div class="hero-content"><span class="hero-kicker">EDHAM CHEMIST AND LABORATORY</span><h1>Your Health.<br><em>Our Priority.</em></h1><p>Reliable pharmaceutical services and professional laboratory solutions, bringing healthcare support closer to you.</p><div class="hero-actions"><a class="primary" href="#services">Explore our services</a><a class="hero-link" href="#contact">Contact us <span>→</span></a></div></div>
+  <div class="hero-note"><span class="live-dot"></span> Healthcare support, with care</div>
+ </section>
+ <section id="about" class="landing-section about-section"><div class="section-eyebrow">ABOUT EDHAM</div><div class="about-grid"><h2>Care that starts<br>with listening.</h2><p id="aboutText">Edham Chemist and Laboratory brings pharmacy and laboratory services together in a welcoming, professional setting. Our team is here to help you find the information and support you need.</p></div></section>
+ <section id="services" class="landing-section services-section"><div class="section-eyebrow">OUR SERVICES</div><div class="section-heading"><h2>Support for your health journey</h2><p>Explore services and laboratory tests available through our team.</p></div><div id="serviceCards" class="service-grid"><div class="service-card"><span class="service-icon">✚</span><h3>Pharmacy services</h3><p>Speak with our pharmacy team about medicines and product availability.</p></div><div id="testCards" class="service-grid nested-grid"></div></div></section>
+ <section class="trust-band"><span class="brand-mark"><span>✚</span></span><p>Thoughtful care. Clear information. A team ready to help.</p></section>
+ <section id="contact" class="landing-section contact-section"><div><div class="section-eyebrow">GET IN TOUCH</div><h2>We’re here to help.</h2><p id="contactInfo">Reach out to our team for service information.</p><div id="contactDetails"></div></div><form id="contactForm" class="contact-card"><h3>Send us a message</h3><label>Your name<input name="name" required minlength="2" maxlength="100"></label><label>Email address<input name="email" type="email" required></label><label>How can we help?<textarea name="message" rows="4" required minlength="10" maxlength="2000"></textarea></label><div id="contactError" class="error"></div><button class="primary" type="submit">Send message</button><small>Your message is only shared with the Edham team.</small></form></section>
+ <footer class="landing-footer"><a class="landing-brand" href="#home"><span class="brand-mark small"><span>✚</span></span><span><b>Edham</b><small>CHEMIST & LABORATORY</small></span></a><span>© <span id="year"></span> Edham Chemist and Laboratory</span><a href="#contact">Contact</a></footer>
+</main>
+<section id="loginView" class="login-shell hidden">
+ <div class="login-brand">
+  <div class="brand-mark"><span>✚</span></div>
+  <h1>Edham</h1><p>CHEMIST & LABORATORY</p>
+ </div>
+ <form id="loginForm" class="login-card">
+  <button type="button" id="backToLanding" class="login-back">← Back to website</button>
+  <div class="demo-pill">DEMONSTRATION ENVIRONMENT</div>
+  <h2>Welcome back</h2><p class="muted">Sign in to manage your operations</p>
+  <label>Email address<input name="email" type="email" value="superadmin@edham.demo" required></label>
+  <label>Password<div class="password-field"><input name="password" type="password" value="Super@2026!" required><button type="button" id="showPassword">Show</button></div></label>
+  <div id="loginError" class="error"></div>
+  <button class="primary wide" type="submit">Sign in</button>
+  <details class="demo-access"><summary>Demo accounts</summary>
+   <small>Super Administrator: superadmin@edham.demo / Super@2026!<br>Pharmacy Administrator: pharmacyadmin@edham.demo / Pharmacy@2026!<br>Pharmacist: pharmacist@edham.demo / Pharmacist@2026!<br>Cashier: cashier@edham.demo / Cashier@2026!<br>Lab Technician: labtech@edham.demo / LabTech@2026!<br>Lab Administrator: labadmin@edham.demo / LabAdmin@2026!<br>Inventory Manager: inventory@edham.demo / Inventory@2026!<br>Accountant: accountant@edham.demo / Accountant@2026!</small>
+  </details>
+ </form>
+</section>
+<div id="app" class="app hidden">
+ <aside id="sidebar" class="sidebar">
+  <div class="sidebar-brand"><div class="brand-mark small"><span>✚</span></div><div><strong>Edham</strong><small>CHEMIST & LAB</small></div></div>
+  <nav id="nav"></nav>
+  <button id="logout" class="nav-item logout">↪ <span>Sign out</span></button>
+ </aside>
+ <main class="main">
+  <header class="topbar"><button id="menuToggle" class="icon-button" aria-label="Toggle navigation" aria-controls="sidebar" aria-expanded="false">☰</button><div class="global-search">⌕<input id="globalSearch" placeholder="Search anything..."></div>
+   <div class="top-actions"><button class="icon-button" id="notificationButton">♧<span id="notificationDot" class="dot"></span></button><div class="profile"><div class="avatar">EA</div><div><strong id="profileName">User</strong><small id="profileRole">Role</small></div></div></div>
+  </header>
+  <div class="content"><div id="breadcrumb"></div><div id="view"></div></div>
+ </main>
+</div>
+<div id="modalRoot"></div>
+<div id="toastRoot"></div>
+<script src="/app.js"></script>
+</body>
+</html>
