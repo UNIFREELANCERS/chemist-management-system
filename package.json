@@ -9,19 +9,28 @@
     "dev": "node --watch server.js",
     "seed": "node seed.js",
     "seed:reset": "node seed.js --reset",
+    "db:migrate:neon": "node scripts/migrate-neon.js",
+    "db:check:neon": "node scripts/check-neon.js",
+    "db:smoke:neon": "node scripts/smoke-neon.js",
+    "db:seed:neon-demo": "node scripts/seed-neon-demo.js",
+    "db:bootstrap:neon": "node scripts/bootstrap-neon-admin.js",
     "test": "node --test"
   },
   "dependencies": {
+    "@neondatabase/serverless": "^1.2.1",
+    "@vercel/blob": "^2.9.0",
     "bcryptjs": "^3.0.2",
     "better-sqlite3": "^12.4.1",
+    "exceljs": "^4.4.0",
     "express": "^5.1.0",
     "express-session": "^1.18.2",
     "helmet": "^8.1.0",
     "multer": "^2.0.2",
-    "exceljs": "^4.4.0",
     "pdfkit": "^0.17.2"
   },
   "overrides": {
-    "uuid": "^11.1.1"
+    "uuid": "^11.1.1",
+    "@vercel/oidc": "^4.0.6",
+    "zod": "^4.6.6"
   }
 }

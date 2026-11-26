@@ -2,6 +2,8 @@ const Database = require("better-sqlite3");
 const bcrypt = require("bcryptjs");
 const fs = require("fs");
 const path = require("path");
+const { permissionKeys, matrix } = require("./lib/permission-data");
+const demoAccounts = require("./lib/demo-accounts");
 
 const dataDirectory=path.join(__dirname,"data");
 const databasePath=process.env.EDHAM_DB_PATH?path.resolve(process.env.EDHAM_DB_PATH):path.join(dataDirectory,"edham.db");
@@ -63,43 +65,11 @@ const put = sql => db.prepare(sql);
 const branch = put("INSERT INTO branches(name,address) VALUES (?,?)").run("Edham Chemist and Laboratory - Main Branch","Nairobi, Kenya");
 const branchId = branch.lastInsertRowid;
 
-const permissionKeys = [
- ["dashboard.view","Dashboard","View the assigned role dashboard"],
- ["users.view","Users","View staff accounts"],["users.create","Users","Create staff accounts"],["users.update","Users","Update staff accounts"],["users.deactivate","Users","Deactivate staff accounts"],["roles.view","Users","View role permissions"],["roles.assign","Users","Assign roles"],
- ["products.view","Inventory","View products"],["products.create","Inventory","Create products"],["products.update","Inventory","Update products"],["inventory.view","Inventory","View stock"],["inventory.receive","Inventory","Receive stock"],["inventory.adjust","Inventory","Adjust stock"],["inventory.transfer","Inventory","Transfer stock"],
- ["sales.view","Sales","View sales"],["sales.create","Sales","Create sales"],["sales.discount","Sales","Apply sale discounts"],["sales.refund","Sales","Refund sales"],["sales.payment.confirm","Sales","Confirm manually verified payments"],
- ["prescriptions.view","Prescriptions","View prescriptions"],["prescriptions.create","Prescriptions","Create prescriptions"],["prescriptions.verify","Prescriptions","Verify prescriptions"],["prescriptions.dispense","Prescriptions","Dispense prescriptions"],
- ["laboratory.tests.manage","Laboratory","Manage test catalogue"],["laboratory.orders.view","Laboratory","View laboratory orders"],["laboratory.orders.create","Laboratory","Create laboratory orders"],["laboratory.samples.update","Laboratory","Update samples"],["laboratory.results.enter","Laboratory","Enter results"],["laboratory.results.submit","Laboratory","Submit results"],["laboratory.results.verify","Laboratory","Verify results"],["laboratory.results.release","Laboratory","Release reports"],
- ["suppliers.view","Procurement","View suppliers"],["suppliers.manage","Procurement","Manage suppliers"],["purchases.manage","Procurement","Manage purchase orders"],
- ["customers.view","Customers","View customer records"],
- ["finance.view","Finance","View financial records"],["finance.expenses.manage","Finance","Manage expenses"],["reports.pharmacy","Reports","View pharmacy reports"],["reports.laboratory","Reports","View laboratory reports"],["reports.financial","Reports","View financial reports"],
- ["settings.manage","Administration","Manage settings"],["audit_logs.view","Administration","View audit logs"],["backups.manage","Administration","Manage backups"]
-];
 for (const [key,module,description] of permissionKeys) put("INSERT INTO permissions(key,module,description) VALUES (?,?,?)").run(key,module,description);
 
-const matrix = {
- "Super Administrator": permissionKeys.map(p=>p[0]),
- "Pharmacy Administrator":["dashboard.view","products.view","products.create","products.update","inventory.view","inventory.receive","inventory.adjust","inventory.transfer","sales.view","sales.create","sales.discount","sales.refund","sales.payment.confirm","prescriptions.view","suppliers.view","suppliers.manage","purchases.manage","finance.view","reports.pharmacy","users.view","users.update"],
- "Pharmacist":["dashboard.view","products.view","inventory.view","sales.view","prescriptions.view","prescriptions.create","prescriptions.verify","prescriptions.dispense","customers.view","reports.pharmacy"],
- "Cashier":["dashboard.view","products.view","inventory.view","sales.view","sales.create","sales.refund","customers.view"],
- "Laboratory Technician":["dashboard.view","laboratory.orders.view","laboratory.orders.create","laboratory.samples.update","laboratory.results.enter","laboratory.results.submit"],
- "Laboratory Administrator":["dashboard.view","laboratory.tests.manage","laboratory.orders.view","laboratory.orders.create","laboratory.samples.update","laboratory.results.enter","laboratory.results.submit","laboratory.results.verify","laboratory.results.release","reports.laboratory","settings.manage","suppliers.view"],
- "Inventory / Stock Manager":["dashboard.view","products.view","products.create","products.update","inventory.view","inventory.receive","inventory.adjust","inventory.transfer","suppliers.view","purchases.manage","reports.pharmacy"],
- "Accountant":["dashboard.view","sales.view","sales.payment.confirm","suppliers.view","purchases.manage","finance.view","finance.expenses.manage","reports.pharmacy","reports.laboratory","reports.financial"]
-};
 for (const [role,keys] of Object.entries(matrix)) for (const key of keys) put("INSERT INTO role_permissions(role,permission_key) VALUES (?,?)").run(role,key);
 
-const accounts = [
- ["Demo Super Administrator","superadmin@edham.demo","Super Administrator","Super@2026!"],
- ["Demo Pharmacy Administrator","pharmacyadmin@edham.demo","Pharmacy Administrator","Pharmacy@2026!"],
- ["Demo Pharmacist","pharmacist@edham.demo","Pharmacist","Pharmacist@2026!"],
- ["Demo Cashier","cashier@edham.demo","Cashier","Cashier@2026!"],
- ["Demo Laboratory Technician","labtech@edham.demo","Laboratory Technician","LabTech@2026!"],
- ["Demo Laboratory Administrator","labadmin@edham.demo","Laboratory Administrator","LabAdmin@2026!"],
- ["Demo Inventory Manager","inventory@edham.demo","Inventory / Stock Manager","Inventory@2026!"],
- ["Demo Accountant","accountant@edham.demo","Accountant","Accountant@2026!"]
-];
-for (const [name,email,role,password] of accounts) put("INSERT INTO users(name,email,password_hash,role,branch_id) VALUES (?,?,?,?,?)").run(name,email,bcrypt.hashSync(password,10),role,branchId);
+for (const [name,email,role,password] of demoAccounts) put("INSERT INTO users(name,email,password_hash,role,branch_id) VALUES (?,?,?,?,?)").run(name,email,bcrypt.hashSync(password,10),role,branchId);
 
 for (const name of ["Analgesics","Antibiotics","Antimalarials","Medical Supplies"]) put("INSERT INTO categories(name) VALUES (?)").run(name);
 const supplier = put("INSERT INTO suppliers(name,contact_person,phone,email,address,balance) VALUES (?,?,?,?,?,?)").run("Demo Healthcare Supplies","Amina Yusuf","+254700000001","supplies@demo.example","Nairobi, Kenya",12500);

@@ -31,13 +31,11 @@
   <button type="button" id="backToLanding" class="login-back">← Back to website</button>
   <div class="demo-pill">DEMONSTRATION ENVIRONMENT</div>
   <h2>Welcome back</h2><p class="muted">Sign in to manage your operations</p>
-  <label>Email address<input name="email" type="email" value="superadmin@edham.demo" required></label>
-  <label>Password<div class="password-field"><input name="password" type="password" value="Super@2026!" required><button type="button" id="showPassword">Show</button></div></label>
+  <label>Email address<input name="email" type="email" autocomplete="username" required></label>
+  <label>Password<div class="password-field"><input name="password" type="password" autocomplete="current-password" required><button type="button" id="showPassword">Show</button></div></label>
   <div id="loginError" class="error"></div>
   <button class="primary wide" type="submit">Sign in</button>
-  <details class="demo-access"><summary>Demo accounts</summary>
-   <small>Super Administrator: superadmin@edham.demo / Super@2026!<br>Pharmacy Administrator: pharmacyadmin@edham.demo / Pharmacy@2026!<br>Pharmacist: pharmacist@edham.demo / Pharmacist@2026!<br>Cashier: cashier@edham.demo / Cashier@2026!<br>Lab Technician: labtech@edham.demo / LabTech@2026!<br>Lab Administrator: labadmin@edham.demo / LabAdmin@2026!<br>Inventory Manager: inventory@edham.demo / Inventory@2026!<br>Accountant: accountant@edham.demo / Accountant@2026!</small>
-  </details>
+  <details id="demoAccess" class="demo-access hidden"><summary>Demo accounts</summary><div id="demoAccounts"></div></details>
  </form>
 </section>
 <div id="app" class="app hidden">

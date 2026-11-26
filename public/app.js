@@ -51,6 +51,20 @@ async function loadLanding(){
   const cards=[...configured.map(name=>({name,category:"Pharmacy service"})),...tests];
   if(cards.length)document.querySelector("#testCards").innerHTML=cards.slice(0,8).map((t,i)=>`<article class="service-card"><span class="service-icon">${i<configured.length?"✚":"⚗"}</span><h3>${esc(t.name)}</h3><p>${esc(t.description||t.category||"Ask our team for further information")}</p>${t.price!==undefined?`<small>${money(t.price)}</small>`:""}</article>`).join("");
  }catch(e){console.error("Landing content could not be loaded",e)}
+ try{
+  const demo=await api("/api/public/demo-access");
+  if(demo.enabled){
+   const details=document.querySelector("#demoAccess"),list=document.querySelector("#demoAccounts");
+   details.classList.remove("hidden");
+   list.innerHTML=demo.accounts.map(account=>`<button type="button" class="demo-account" data-email="${esc(account.email)}" data-password="${esc(account.password)}"><strong>${esc(account.role)}</strong><small>${esc(account.email)} / ${esc(account.password)}</small></button>`).join("");
+   list.querySelectorAll(".demo-account").forEach(button=>button.onclick=()=>{
+    document.querySelector('[name="email"]').value=button.dataset.email;
+    document.querySelector('[name="password"]').value=button.dataset.password;
+    document.querySelector("#loginView").classList.remove("hidden");
+    document.querySelector("#landingPage").classList.add("hidden");
+   });
+  }
+ }catch(e){console.error("Demo login details could not be loaded",e)}
 }
 document.querySelector("#contactForm").addEventListener("submit",async e=>{
  e.preventDefault();const form=e.currentTarget,fields=new FormData(form);

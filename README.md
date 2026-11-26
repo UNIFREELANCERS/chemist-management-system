@@ -14,7 +14,7 @@ Open http://localhost:3000.
 
 ## Demo accounts
 
-All passwords are environment-specific demo credentials. They contain no real patient data.
+These credentials are for local development and the isolated public demo deployment only. The Production database does not contain these accounts, and Production does not display their credentials.
 
 | Role | Email | Password |
 |---|---|---|
@@ -61,10 +61,40 @@ Only Super Administrators may change delegated role permissions. Super Administr
 
 ## Database and backup
 
-SQLite data is stored at `data/edham.db`. Stop the server before copying or restoring it.
+Local development uses SQLite at `data/edham.db`. On Vercel, the application uses Neon PostgreSQL and stores sessions in Neon. Stop the local server before copying or restoring the SQLite database.
 
 - Backup: copy `data/edham.db` to an access-controlled dated location.
 - Restore: stop the server, replace `data/edham.db`, and restart.
+- Production database recovery uses Neon's point-in-time restore; the local SQLite backup endpoints are not available against Neon.
+
+## Vercel and Neon setup
+
+The Vercel project is linked to the GitHub repository, with Neon and a private Vercel Blob store provisioned. Vercel deployments use Neon for application records and sessions, and private Blob storage for product and staff images. Local development continues to use SQLite.
+
+Run the idempotent schema migration and verify the production connection from the linked project:
+
+```powershell
+npx vercel env run --environment production -- node scripts/migrate-neon.js
+npx vercel env run --environment production -- node scripts/check-neon.js
+```
+
+The migration creates tables and indexes only; it does not copy local SQLite records. Do not upload the local database, which may contain patient information. Production Neon does not include demo accounts or demo records.
+
+The public role-based demo uses a separate Neon branch named `edham-public-demo`, with fictional sample data generated from `seed.js`. Configure `DEMO_MODE=true` only for the Vercel Preview environment on the `edham-public-demo` Git branch, then seed that branch:
+
+```powershell
+npx vercel env run --environment preview --git-branch edham-public-demo -- node scripts/seed-neon-demo.js
+```
+
+The script refuses to run unless that branch-specific `DEMO_MODE` flag is present and the target database has no users or products. It generates a temporary database from the fictional seed; it never copies `data/edham.db`. Do not enable the demo flag for Production or use these demo accounts with real business or patient data.
+
+Before deploying, configure a strong `SESSION_SECRET` in the Vercel project's Production environment. Then create the first administrator without putting credentials in source control:
+
+1. Temporarily add `INITIAL_ADMIN_NAME`, `INITIAL_ADMIN_EMAIL`, and `INITIAL_ADMIN_PASSWORD` to the Vercel Production environment. Use a unique password of at least 16 characters.
+2. Run `npx vercel env run --environment production -- node scripts/bootstrap-neon-admin.js`.
+3. Remove all three `INITIAL_ADMIN_*` variables after the script succeeds.
+
+The bootstrap script refuses to run if Neon already has users. It creates only the initial administrator, permission records, and a main branch; it does not transfer or seed patient, sales, inventory, or other local data. Keep the Super Administrator password private and do not add it to the login page.
 
 ## Tests
 

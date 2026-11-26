@@ -142,6 +142,9 @@ test("independent lab review rejects the result creator",()=>{
 test("public landing page and animated SVG fallback are available",async()=>{
  const page=await fetch(base+"/"),html=await page.text();
  assert.equal(page.status,200);assert.match(html,/Your Health/);assert.match(html,/id="landingPage"/);
+ assert.doesNotMatch(html,/Super@2026!/);
+ const demo=await (await fetch(base+"/api/public/demo-access")).json();
+ assert.equal(demo.enabled,true);assert.equal(demo.accounts.length,8);
  const visual=await fetch(base+"/assets/videos/edham-healthcare-poster.svg");
  assert.equal(visual.status,200);assert.match(visual.headers.get("content-type"),/image\/svg\+xml/);
 });
